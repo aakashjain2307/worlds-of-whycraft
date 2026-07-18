@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "adventureId": "dragon-demo",
+  "deterministicSeed": 8142026,
+  "personas": [
+    {
+      "id": "correct-learner",
+      "name": "Correct learner",
+      "startingAssumptions": [
+        "Attends to the visible size of pieces made from identical wholes.",
+        "Checks that combined fractional parts reach exactly one whole."
+      ],
+      "actionStrategy": [
+        "Select the physically larger cake wedge.",
+        "Match each power crystal to its labelled compartment.",
+        "Follow the potion recipe and visible whole line.",
+        "Complete the castle proofs in order."
+      ],
+      "expectations": [
+        {
+          "sceneId": "bakery",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-quarter-larger"]
+        },
+        {
+          "sceneId": "hangar",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-skyship-whole"]
+        },
+        {
+          "sceneId": "laboratory",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-potion-whole"]
+        },
+        {
+          "sceneId": "boss",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-boss-compare", "evidence-boss-equivalence", "evidence-boss-restoration"]
+        }
+      ],
+      "expectedFinalState": "completed"
+    },
+    {
+      "id": "denominator-confused",
+      "name": "Denominator-confused learner",
+      "startingAssumptions": [
+        "Believes 1/8 is larger than 1/4 because eight is the larger whole number."
+      ],
+      "actionStrategy": [
+        "Choose the eighth cake piece on the first attempt.",
+        "Inspect the equal-whole resplitting scaffold.",
+        "Retry with the quarter piece.",
+        "Repeat the initial denominator choice at the castle before using the overlay."
+      ],
+      "expectations": [
+        {
+          "sceneId": "bakery",
+          "expectedResult": "intervention-then-success",
+          "requiredEvidenceIds": ["evidence-quarter-larger"]
+        },
+        {
+          "sceneId": "hangar",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-skyship-whole"]
+        },
+        {
+          "sceneId": "laboratory",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-potion-whole"]
+        },
+        {
+          "sceneId": "boss",
+          "expectedResult": "intervention-then-success",
+          "requiredEvidenceIds": ["evidence-boss-compare", "evidence-boss-equivalence", "evidence-boss-restoration"]
+        }
+      ],
+      "expectedFinalState": "completed"
+    },
+    {
+      "id": "random-clicker",
+      "name": "Random clicker",
+      "startingAssumptions": [
+        "Chooses available controls without attending to labels, amounts or prior evidence."
+      ],
+      "actionStrategy": [
+        "Use a seeded random action at every available control.",
+        "Never persist an exact semantic plan across attempts.",
+        "Stop after the bounded action budget."
+      ],
+      "expectations": [
+        {
+          "sceneId": "bakery",
+          "expectedResult": "blocked",
+          "requiredEvidenceIds": []
+        },
+        {
+          "sceneId": "hangar",
+          "expectedResult": "blocked",
+          "requiredEvidenceIds": []
+        },
+        {
+          "sceneId": "boss",
+          "expectedResult": "blocked",
+          "requiredEvidenceIds": []
+        }
+      ],
+      "expectedFinalState": "blocked-before-completion"
+    },
+    {
+      "id": "visual-learner",
+      "name": "Visual learner",
+      "startingAssumptions": [
+        "Understands proportional areas more readily than fraction labels."
+      ],
+      "actionStrategy": [
+        "Request or trigger visual fill scaffolds when uncertain.",
+        "Use cake areas, compartment fills and the cauldron line to decide.",
+        "Complete the shield overlay before reading the equivalence statement."
+      ],
+      "expectations": [
+        {
+          "sceneId": "bakery",
+          "expectedResult": "scaffold-then-success",
+          "requiredEvidenceIds": ["evidence-quarter-larger"]
+        },
+        {
+          "sceneId": "hangar",
+          "expectedResult": "scaffold-then-success",
+          "requiredEvidenceIds": ["evidence-skyship-whole"]
+        },
+        {
+          "sceneId": "laboratory",
+          "expectedResult": "scaffold-then-success",
+          "requiredEvidenceIds": ["evidence-potion-whole"]
+        },
+        {
+          "sceneId": "boss",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-boss-compare", "evidence-boss-equivalence", "evidence-boss-restoration"]
+        }
+      ],
+      "expectedFinalState": "completed"
+    },
+    {
+      "id": "impatient-learner",
+      "name": "Impatient learner",
+      "startingAssumptions": [
+        "Skips optional animation and immediately activates the next visible control."
+      ],
+      "actionStrategy": [
+        "Use tap and select rather than waiting for drag animations.",
+        "Retry immediately after each harmless consequence.",
+        "Continue before major repair motion finishes.",
+        "Complete only required semantic actions."
+      ],
+      "expectations": [
+        {
+          "sceneId": "bakery",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-quarter-larger"]
+        },
+        {
+          "sceneId": "hangar",
+          "expectedResult": "intervention-then-success",
+          "requiredEvidenceIds": ["evidence-skyship-whole"]
+        },
+        {
+          "sceneId": "laboratory",
+          "expectedResult": "intervention-then-success",
+          "requiredEvidenceIds": ["evidence-potion-whole"]
+        },
+        {
+          "sceneId": "boss",
+          "expectedResult": "success",
+          "requiredEvidenceIds": ["evidence-boss-compare", "evidence-boss-equivalence", "evidence-boss-restoration"]
+        }
+      ],
+      "expectedFinalState": "completed"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "exact-fraction-maths",
+      "statement": "All comparisons and sums use integer rational arithmetic rather than decimal tolerances.",
+      "blocking": true
+    },
+    {
+      "id": "identical-comparison-wholes",
+      "statement": "Every unit-fraction size comparison identifies the same-sized source whole.",
+      "blocking": true
+    },
+    {
+      "id": "allocation-makes-whole",
+      "statement": "Each successful allocation totals exactly one and matches every named destination.",
+      "blocking": true
+    },
+    {
+      "id": "boss-requires-evidence",
+      "statement": "The castle remains locked until required evidence exists from all three prior locations.",
+      "blocking": true
+    },
+    {
+      "id": "boss-requires-three-proofs",
+      "statement": "Boss completion requires comparison, visual equivalence and exact allocation in order.",
+      "blocking": true
+    },
+    {
+      "id": "random-actions-blocked",
+      "statement": "Bounded random actions cannot create missing evidence or bypass exact success predicates.",
+      "blocking": true
+    },
+    {
+      "id": "retry-never-deadlocks",
+      "statement": "Every known incorrect action produces a harmless consequence and immediate retry.",
+      "blocking": true
+    },
+    {
+      "id": "multimodal-correctness-cues",
+      "statement": "Shape, labels and character reactions accompany colour in every correctness cue.",
+      "blocking": true
+    },
+    {
+      "id": "observational-report-only",
+      "statement": "The parent report describes session evidence and makes no diagnosis or whole-topic mastery claim.",
+      "blocking": true
+    },
+    {
+      "id": "asset-fallbacks-never-block",
+      "statement": "Every raster entry has a code-native fallback and no image controls answer truth.",
+      "blocking": true
+    }
+  ],
+  "randomActionRuns": 200,
+  "maximumRandomCompletionRate": 0
+}

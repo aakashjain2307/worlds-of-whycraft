@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dragon-demo-bible",
+  "title": "The Shattered Dragon Kingdom",
+  "targetAgeBand": {
+    "minimum": 8,
+    "maximum": 10
+  },
+  "intendedMinutes": 7,
+  "measurableObjectives": [
+    {
+      "id": "compare-unit-fractions",
+      "statement": "Compare unit fractions made from identical wholes by attending to the size of each equal part.",
+      "successEvidence": "The learner selects one quarter rather than one eighth as the larger individual piece."
+    },
+    {
+      "id": "construct-one-whole",
+      "statement": "Combine one half and two one-quarter parts to construct exactly one whole.",
+      "successEvidence": "The learner allocates 1/2, 1/4 and 1/4 without underfilling or exceeding the whole."
+    },
+    {
+      "id": "connect-representations",
+      "statement": "Connect fraction notation with proportional visual areas made from the same-sized whole.",
+      "successEvidence": "The learner uses an overlay to show that two eighths cover the same area as one quarter."
+    },
+    {
+      "id": "transfer-fraction-reasoning",
+      "statement": "Apply comparison and combination reasoning together in a new restoration challenge.",
+      "successEvidence": "The learner completes all three distinct steps in the castle scene."
+    }
+  ],
+  "prerequisites": [
+    "Recognises that a fraction describes equal parts of one whole.",
+    "Can identify the numerator and denominator in simple fraction notation."
+  ],
+  "primaryMisconceptionId": "denominator-as-whole-number",
+  "brokenWorldLaw": "A larger denominator always makes a larger fraction piece.",
+  "correctWorldLaw": "When identical wholes are split into more equal pieces, each individual piece is smaller.",
+  "identicalWholesPrinciple": "Piece-size comparisons are valid here because every compared cake or shield begins as the same-sized whole.",
+  "evidenceRequirements": [
+    {
+      "id": "evidence-quarter-larger",
+      "description": "Selected 1/4 as the larger piece when compared with 1/8 from an identical whole.",
+      "sourceSceneId": "bakery",
+      "required": true
+    },
+    {
+      "id": "evidence-skyship-whole",
+      "description": "Allocated 1/2, 1/4 and 1/4 across three systems to make one whole.",
+      "sourceSceneId": "hangar",
+      "required": true
+    },
+    {
+      "id": "evidence-potion-whole",
+      "description": "Built one complete potion from proportionally visible ingredient quantities.",
+      "sourceSceneId": "laboratory",
+      "required": true
+    },
+    {
+      "id": "evidence-boss-compare",
+      "description": "Applied the unit-fraction comparison to magical shields in a new context.",
+      "sourceSceneId": "boss",
+      "required": true
+    },
+    {
+      "id": "evidence-boss-equivalence",
+      "description": "Demonstrated visually that two eighths occupy the same area as one quarter.",
+      "sourceSceneId": "boss",
+      "required": true
+    },
+    {
+      "id": "evidence-boss-restoration",
+      "description": "Constructed the whole restoration spell from a half and two quarters.",
+      "sourceSceneId": "boss",
+      "required": true
+    }
+  ],
+  "transferRequirement": {
+    "sceneId": "boss",
+    "description": "The castle requires comparison, a visual equivalence demonstration and exact allocation in one ordered ritual.",
+    "requiresEvidenceIds": [
+      "evidence-quarter-larger",
+      "evidence-skyship-whole",
+      "evidence-potion-whole"
+    ]
+  },
+  "locationPurposes": [
+    {
+      "locationId": "bakery",
+      "learningPurpose": "Reveal the denominator misconception through the physical size of equal-whole cake pieces."
+    },
+    {
+      "locationId": "hangar",
+      "learningPurpose": "Combine fractional parts as functional allocations that must total one whole."
+    },
+    {
+      "locationId": "laboratory",
+      "learningPurpose": "Reconstruct the same whole in a different material and visual representation."
+    },
+    {
+      "locationId": "castle",
+      "learningPurpose": "Transfer prior comparison and combination evidence into a multi-step restoration proof."
+    }
+  ],
+  "bossLink": "Each repaired location supplies evidence needed to challenge the broken law at the castle.",
+  "realWorldMission": {
+    "id": "dragon-shield-mission",
+    "title": "The Shield Beyond the Screen",
+    "invitation": "Draw a dragon shield on paper and divide its magic into one complete design.",
+    "instructions": [
+      "Make one half of the shield fire.",
+      "Make one quarter ice and one quarter lightning."
+    ],
+    "allocations": [
+      {
+        "label": "Fire",
+        "value": { "numerator": 1, "denominator": 2 },
+        "visualPattern": "flames"
+      },
+      {
+        "label": "Ice",
+        "value": { "numerator": 1, "denominator": 4 },
+        "visualPattern": "snowflakes"
+      },
+      {
+        "label": "Lightning",
+        "value": { "numerator": 1, "denominator": 4 },
+        "visualPattern": "lightning"
+      }
+    ],
+    "acceptanceLabel": "Mission accepted",
+    "requiresImageVerification": false
+  },
+  "parentInsight": {
+    "observationTemplates": [
+      "Correctly compared one quarter and one eighth visually.",
+      "Initially relied on denominator size.",
+      "Corrected the misconception after seeing identical wholes divided.",
+      "Constructed one whole using one half and two quarters.",
+      "Applied the idea in a different context during the castle encounter."
+    ],
+    "suggestedNextQuest": "Equivalent fractions",
+    "caution": "These observations describe this short session and do not claim mastery of the wider topic."
+  }
+}

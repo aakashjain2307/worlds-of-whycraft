@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "bakery",
+      "title": "The Hungry Dragon",
+      "locationId": "bakery",
+      "characterIds": ["baker-crumble", "baby-dragon", "professor-ember"],
+      "introDialogueId": "bakery-intro",
+      "successDialogueId": "bakery-success",
+      "objective": "Choose the larger individual piece from two cakes that began at exactly the same size.",
+      "instructions": "Give Pip the larger cake piece.",
+      "physicalAction": "Drag or select a quarter-cake or eighth-cake wedge and place it on Pip's plate.",
+      "whyUnderstandingIsRequired": "Only the physically larger wedge feeds Pip, so the player must attend to piece size rather than the larger denominator numeral.",
+      "successCondition": "The 1/4 option is placed on the plate while both pieces come from the identified equal whole.",
+      "evidenceIds": ["evidence-quarter-larger"],
+      "requiredPriorEvidenceIds": [],
+      "successEffects": ["Pip eats and grows a little", "The oven glows gold", "The bakery path reconnects"],
+      "misconceptionBranches": [
+        {
+          "id": "bakery-denominator-branch",
+          "misconceptionId": "denominator-as-whole-number",
+          "trigger": "selected-smaller-unit-fraction",
+          "signal": "The player chooses 1/8 over 1/4 when both pieces come from identical cakes.",
+          "scaffoldingMode": "remove-notation-and-resplit",
+          "feedbackDialogueId": "bakery-misconception",
+          "retry": {
+            "immediate": true,
+            "resetScope": "selection",
+            "attemptsLimit": null
+          }
+        }
+      ],
+      "retry": {
+        "immediate": true,
+        "resetScope": "selection",
+        "attemptsLimit": null
+      },
+      "interaction": {
+        "supportsDrag": true,
+        "supportsTap": true,
+        "supportsKeyboard": true,
+        "minimumTargetPixels": 72
+      },
+      "mechanic": "compare-parts",
+      "puzzle": {
+        "prompt": "select-larger-piece",
+        "identicalWholeId": "bakery-cake-whole",
+        "visual": "circle",
+        "options": [
+          {
+            "id": "quarter-cake-piece",
+            "label": "One quarter cake piece",
+            "value": { "numerator": 1, "denominator": 4 },
+            "wholeId": "bakery-cake-whole",
+            "divisionCount": 4,
+            "correct": true
+          },
+          {
+            "id": "eighth-cake-piece",
+            "label": "One eighth cake piece",
+            "value": { "numerator": 1, "denominator": 8 },
+            "wholeId": "bakery-cake-whole",
+            "divisionCount": 8,
+            "correct": false
+          }
+        ],
+        "correctOptionId": "quarter-cake-piece",
+        "misconceptionOptionId": "eighth-cake-piece"
+      }
+    },
+    {
+      "id": "hangar",
+      "title": "Power the Skyship",
+      "locationId": "hangar",
+      "characterIds": ["professor-ember"],
+      "introDialogueId": "hangar-intro",
+      "successDialogueId": "hangar-success",
+      "objective": "Distribute exactly one whole of skyship power among engines, shields and navigation.",
+      "instructions": "Fill every system, then launch the ship.",
+      "physicalAction": "Place glowing half and quarter energy crystals into three proportional compartments.",
+      "whyUnderstandingIsRequired": "The ship launches only when every named compartment receives its exact fraction and the combined allocation is one whole.",
+      "successCondition": "Engines contain 1/2, shields contain 1/4 and navigation contains 1/4 before activation.",
+      "evidenceIds": ["evidence-skyship-whole"],
+      "requiredPriorEvidenceIds": ["evidence-quarter-larger"],
+      "successEffects": ["A gold energy line joins all systems", "The skyship launches", "A floating island reconnects"],
+      "misconceptionBranches": [
+        {
+          "id": "hangar-allocation-branch",
+          "misconceptionId": "parts-do-not-form-whole",
+          "trigger": "incorrect-compartment-allocation",
+          "signal": "The player activates with a compartment underfilled, overfilled or assigned the wrong fraction.",
+          "scaffoldingMode": "proportional-fill-preview",
+          "feedbackDialogueId": "hangar-fill-guide",
+          "retry": {
+            "immediate": true,
+            "resetScope": "allocation",
+            "attemptsLimit": null
+          }
+        }
+      ],
+      "retry": {
+        "immediate": true,
+        "resetScope": "allocation",
+        "attemptsLimit": null
+      },
+      "interaction": {
+        "supportsDrag": true,
+        "supportsTap": true,
+        "supportsKeyboard": true,
+        "minimumTargetPixels": 64
+      },
+      "mechanic": "allocate-fractions",
+      "puzzle": {
+        "total": { "numerator": 1, "denominator": 1 },
+        "compartments": [
+          {
+            "id": "engines",
+            "label": "Engines",
+            "required": { "numerator": 1, "denominator": 2 },
+            "insufficientDialogueId": "hangar-engine-low",
+            "overloadDialogueId": "hangar-overloaded"
+          },
+          {
+            "id": "shields",
+            "label": "Shields",
+            "required": { "numerator": 1, "denominator": 4 },
+            "insufficientDialogueId": "hangar-shield-low",
+            "overloadDialogueId": "hangar-overloaded"
+          },
+          {
+            "id": "navigation",
+            "label": "Navigation",
+            "required": { "numerator": 1, "denominator": 4 },
+            "insufficientDialogueId": "hangar-navigation-low",
+            "overloadDialogueId": "hangar-overloaded"
+          }
+        ],
+        "availablePieces": [
+          {
+            "id": "half-energy-crystal",
+            "label": "One-half power crystal",
+            "value": { "numerator": 1, "denominator": 2 },
+            "quantity": 1
+          },
+          {
+            "id": "quarter-energy-crystal",
+            "label": "One-quarter power crystal",
+            "value": { "numerator": 1, "denominator": 4 },
+            "quantity": 2
+          }
+        ],
+        "activateLabel": "Launch skyship",
+        "incorrectTotalDialogueId": "hangar-overloaded"
+      }
+    },
+    {
+      "id": "laboratory",
+      "title": "The One-Whole Potion",
+      "locationId": "laboratory",
+      "characterIds": ["professor-ember"],
+      "introDialogueId": "laboratory-intro",
+      "successDialogueId": "laboratory-success",
+      "objective": "Create one complete repair potion from one half and two different quarter ingredients.",
+      "instructions": "Pour the recipe until the cauldron holds one whole.",
+      "physicalAction": "Drag, select or pour measured ingredients into a transparent proportional cauldron.",
+      "whyUnderstandingIsRequired": "The potion succeeds only when the exact named ingredients occupy their required portions and visibly fill one whole vessel.",
+      "successCondition": "The cauldron contains 1/2 moonwater, 1/4 stardust and 1/4 dragonfruit essence, totalling exactly 1.",
+      "evidenceIds": ["evidence-potion-whole"],
+      "requiredPriorEvidenceIds": ["evidence-skyship-whole"],
+      "successEffects": ["The potion glows from rim to base", "Crystal vines wake", "A golden bridge grows toward the castle"],
+      "misconceptionBranches": [
+        {
+          "id": "laboratory-whole-branch",
+          "misconceptionId": "parts-do-not-form-whole",
+          "trigger": "incorrect-whole-total",
+          "signal": "The player completes the mixture while the fill is below or above one whole or the ingredients are mismatched.",
+          "scaffoldingMode": "one-whole-fill-guide",
+          "feedbackDialogueId": "laboratory-fill-guide",
+          "retry": {
+            "immediate": true,
+            "resetScope": "allocation",
+            "attemptsLimit": null
+          }
+        }
+      ],
+      "retry": {
+        "immediate": true,
+        "resetScope": "allocation",
+        "attemptsLimit": null
+      },
+      "interaction": {
+        "supportsDrag": true,
+        "supportsTap": true,
+        "supportsKeyboard": true,
+        "minimumTargetPixels": 64
+      },
+      "mechanic": "construct-whole",
+      "puzzle": {
+        "target": { "numerator": 1, "denominator": 1 },
+        "vesselId": "repair-cauldron",
+        "ingredients": [
+          {
+            "id": "moonwater",
+            "label": "Moonwater",
+            "value": { "numerator": 1, "denominator": 2 },
+            "quantity": 1,
+            "pattern": "waves"
+          },
+          {
+            "id": "stardust",
+            "label": "Stardust",
+            "value": { "numerator": 1, "denominator": 4 },
+            "quantity": 1,
+            "pattern": "stars"
+          },
+          {
+            "id": "dragonfruit-essence",
+            "label": "Dragonfruit essence",
+            "value": { "numerator": 1, "denominator": 4 },
+            "quantity": 1,
+            "pattern": "scales"
+          }
+        ],
+        "completeLabel": "Complete the potion",
+        "incorrectReactionDialogueIds": ["laboratory-bubbles", "laboratory-smoke", "laboratory-frog-cloud"]
+      }
+    },
+    {
+      "id": "boss",
+      "title": "Shatter the Broken Law",
+      "locationId": "castle",
+      "characterIds": ["lord-denominator", "professor-ember", "denny"],
+      "introDialogueId": "boss-intro",
+      "successDialogueId": "boss-success",
+      "objective": "Use comparison, visual equivalence and exact allocation to replace the broken law.",
+      "instructions": "Complete the three proofs to power the restoration spell.",
+      "physicalAction": "Select a shield piece, overlay equal areas, then place three fraction crystals into the restoration seal.",
+      "whyUnderstandingIsRequired": "Each ordered step requires distinct evidence, so one lucky selection or repeated clicking cannot finish the encounter.",
+      "successCondition": "All three transfer steps are completed in order after the three location evidence requirements are present.",
+      "evidenceIds": ["evidence-boss-compare", "evidence-boss-equivalence", "evidence-boss-restoration"],
+      "requiredPriorEvidenceIds": ["evidence-quarter-larger", "evidence-skyship-whole", "evidence-potion-whole"],
+      "successEffects": ["The incorrect law shatters", "The castle turns colourful", "The islands reconnect", "Dragons return to the sky", "Lord Denominator becomes Denny"],
+      "misconceptionBranches": [
+        {
+          "id": "boss-denominator-branch",
+          "misconceptionId": "denominator-as-whole-number",
+          "trigger": "boss-comparison-error",
+          "signal": "The player chooses the eighth shield because the denominator numeral is larger.",
+          "scaffoldingMode": "same-whole-overlay",
+          "feedbackDialogueId": "boss-overlay-guide",
+          "retry": {
+            "immediate": true,
+            "resetScope": "current-step",
+            "attemptsLimit": null
+          }
+        }
+      ],
+      "retry": {
+        "immediate": true,
+        "resetScope": "current-step",
+        "attemptsLimit": null
+      },
+      "interaction": {
+        "supportsDrag": true,
+        "supportsTap": true,
+        "supportsKeyboard": true,
+        "minimumTargetPixels": 72
+      },
+      "mechanic": "transfer-challenge",
+      "puzzle": {
+        "claimDialogueId": "boss-claim",
+        "steps": [
+          {
+            "id": "boss-compare-step",
+            "kind": "compare",
+            "prompt": "Choose the larger shield piece made from two identical shields.",
+            "identicalWholeId": "castle-shield-whole",
+            "options": [
+              {
+                "id": "quarter-shield-piece",
+                "label": "One quarter shield piece",
+                "value": { "numerator": 1, "denominator": 4 },
+                "wholeId": "castle-shield-whole",
+                "divisionCount": 4,
+                "correct": true
+              },
+              {
+                "id": "eighth-shield-piece",
+                "label": "One eighth shield piece",
+                "value": { "numerator": 1, "denominator": 8 },
+                "wholeId": "castle-shield-whole",
+                "divisionCount": 8,
+                "correct": false
+              }
+            ],
+            "correctOptionId": "quarter-shield-piece"
+          },
+          {
+            "id": "boss-overlay-step",
+            "kind": "visual-demonstration",
+            "prompt": "Cover one quarter shield piece with the same area made from eighth pieces.",
+            "sourceDivisionCount": 8,
+            "targetDivisionCount": 4,
+            "requiredSourcePieces": 2,
+            "requiredTargetPieces": 1,
+            "successStatement": "Two eighths cover exactly the same area as one quarter."
+          },
+          {
+            "id": "boss-allocation-step",
+            "kind": "allocate",
+            "prompt": "Power one complete restoration seal with the three proven crystal values.",
+            "target": { "numerator": 1, "denominator": 1 },
+            "requiredPieces": [
+              { "numerator": 1, "denominator": 2 },
+              { "numerator": 1, "denominator": 4 },
+              { "numerator": 1, "denominator": 4 }
+            ],
+            "availablePieces": [
+              {
+                "id": "boss-half-crystal",
+                "label": "One-half restoration crystal",
+                "value": { "numerator": 1, "denominator": 2 },
+                "quantity": 1
+              },
+              {
+                "id": "boss-quarter-crystal",
+                "label": "One-quarter restoration crystal",
+                "value": { "numerator": 1, "denominator": 4 },
+                "quantity": 2
+              },
+              {
+                "id": "boss-eighth-decoy",
+                "label": "One-eighth decoy crystal",
+                "value": { "numerator": 1, "denominator": 8 },
+                "quantity": 2
+              }
+            ]
+          }
+        ],
+        "completionCharacterId": "denny"
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "validatorVersion": "1.0.0",
+  "adventureId": "dragon-demo",
+  "validatedAt": "2026-07-18T10:00:00.000Z",
+  "packContentHash": "sha256:df25369bc3dd66a09336c12a9df03c11a7d668e70f6c7d76fbd84c91e1177410",
+  "checks": [
+    {
+      "id": "strict-document-schemas",
+      "category": "structural",
+      "status": "passed",
+      "message": "All ten documents match schema version 1.0.0 and reject unknown keys."
+    },
+    {
+      "id": "safe-content-identifiers",
+      "category": "structural",
+      "status": "passed",
+      "message": "All content identifiers and relative asset paths are bounded and path safe."
+    },
+    {
+      "id": "unique-identifiers",
+      "category": "referential",
+      "status": "passed",
+      "message": "Scene, location, character, dialogue, misconception, evidence and asset identifiers are unique."
+    },
+    {
+      "id": "cross-file-references",
+      "category": "referential",
+      "status": "passed",
+      "message": "Every scene, location, character, dialogue, evidence, misconception and asset reference resolves."
+    },
+    {
+      "id": "acyclic-unlock-graph",
+      "category": "referential",
+      "status": "passed",
+      "message": "The ordered unlock graph is reachable, acyclic and gates the castle on all three location scenes."
+    },
+    {
+      "id": "exact-unit-comparison",
+      "category": "mathematical",
+      "status": "passed",
+      "message": "The bakery and castle compare 1/4 with 1/8 from explicitly identical wholes and have one larger result."
+    },
+    {
+      "id": "exact-allocation-sums",
+      "category": "mathematical",
+      "status": "passed",
+      "message": "Skyship, potion, castle and paper-shield allocations sum exactly to one using rational arithmetic."
+    },
+    {
+      "id": "equivalence-overlay",
+      "category": "mathematical",
+      "status": "passed",
+      "message": "The castle overlay proves exactly that two eighths cover the same area as one quarter."
+    },
+    {
+      "id": "primary-misconception-branch",
+      "category": "educational",
+      "status": "passed",
+      "message": "Choosing 1/8 triggers the targeted equal-whole resplitting intervention and immediate retry."
+    },
+    {
+      "id": "fractions-drive-world",
+      "category": "educational",
+      "status": "passed",
+      "message": "Fraction values directly control feeding, flight, potion fill and restoration rather than unlocking unrelated play."
+    },
+    {
+      "id": "multi-step-transfer",
+      "category": "educational",
+      "status": "passed",
+      "message": "The castle requires ordered comparison, visual equivalence and whole construction after prior evidence."
+    },
+    {
+      "id": "bounded-child-dialogue",
+      "category": "safety",
+      "status": "passed",
+      "message": "Every child-facing bubble is plain text with no more than two short sentences."
+    },
+    {
+      "id": "non-shaming-feedback",
+      "category": "safety",
+      "status": "passed",
+      "message": "Mistakes produce neutral visible consequences, targeted scaffolds and unlimited immediate retry."
+    },
+    {
+      "id": "observational-parent-report",
+      "category": "safety",
+      "status": "passed",
+      "message": "Parent insight templates describe observed session evidence without diagnosis or a topic-mastery claim."
+    },
+    {
+      "id": "asset-fallback-coverage",
+      "category": "structural",
+      "status": "warning",
+      "message": "All raster assets have code-native fallbacks; generated files remain optional presentation enhancements."
+    },
+    {
+      "id": "deterministic-personas",
+      "category": "simulation",
+      "status": "passed",
+      "message": "Correct, confused, random, visual and impatient learner plans satisfy their expected progression invariants."
+    },
+    {
+      "id": "random-click-protection",
+      "category": "simulation",
+      "status": "passed",
+      "message": "Seeded random actions cannot manufacture required semantic evidence or bypass the three-step castle ritual."
+    },
+    {
+      "id": "all-scenes-solvable",
+      "category": "simulation",
+      "status": "passed",
+      "message": "A correct semantic action path reaches success in all four scenes without relying on animation or raster art."
+    }
+  ],
+  "simulations": [
+    {
+      "personaId": "correct-learner",
+      "status": "passed",
+      "observation": "Completed every scene and produced all six required evidence records."
+    },
+    {
+      "personaId": "denominator-confused",
+      "status": "passed",
+      "observation": "Selected 1/8, received the equal-whole intervention, retried and completed the transfer."
+    },
+    {
+      "personaId": "random-clicker",
+      "status": "blocked-as-expected",
+      "observation": "Failed to satisfy exact scene predicates or complete the ordered castle evidence sequence."
+    },
+    {
+      "personaId": "visual-learner",
+      "status": "passed",
+      "observation": "Used proportional fills and the shield overlay, then completed every required scene."
+    },
+    {
+      "personaId": "impatient-learner",
+      "status": "passed",
+      "observation": "Skipped presentation motion, used immediate retries and completed through semantic controls without deadlock."
+    }
+  ],
+  "warnings": [
+    "Raster generation is optional for validation because every registry entry supplies a polished code-native fallback."
+  ],
+  "publication": {
+    "status": "published",
+    "allBlockingChecksPassed": true,
+    "humanReviewedShowcase": true
+  }
+}

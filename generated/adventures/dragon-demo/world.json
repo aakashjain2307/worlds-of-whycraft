@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shattered-dragon-kingdom",
+  "title": "The Shattered Dragon Kingdom",
+  "premise": "Lord Denominator has persuaded the kingdom that more equal pieces always means larger pieces. Hungry dragons, grounded skyships and failed potions now reveal why that law cannot be true.",
+  "locationOrder": ["bakery", "hangar", "laboratory", "castle"],
+  "locations": [
+    {
+      "id": "bakery",
+      "title": "Dragon Bakery",
+      "kind": "bakery",
+      "sceneId": "bakery",
+      "description": "Two identical cakes wait beside a hungry baby dragon who needs the larger individual slice.",
+      "mapPosition": { "x": 18, "y": 63 },
+      "assetId": "bakery-background",
+      "icon": "cake",
+      "unlockAfterSceneIds": [],
+      "brokenCues": ["Cracked oven arch", "Baby dragon with an empty plate", "Cold violet window light"],
+      "restoredCues": ["Golden oven glow", "Baby dragon happily fed", "Warm bread floating from the shelves"]
+    },
+    {
+      "id": "hangar",
+      "title": "Skyship Hangar",
+      "kind": "hangar",
+      "sceneId": "hangar",
+      "description": "A brass skyship needs one exact whole of power shared across its three working systems.",
+      "mapPosition": { "x": 43, "y": 28 },
+      "assetId": "hangar-background",
+      "icon": "skyship",
+      "unlockAfterSceneIds": ["bakery"],
+      "brokenCues": ["Grounded skyship with a coughing engine", "Loose island tether", "Dim power compartments"],
+      "restoredCues": ["Skyship aloft", "Reconnected floating island", "Three bright proportional power meters"]
+    },
+    {
+      "id": "laboratory",
+      "title": "Potion Laboratory",
+      "kind": "laboratory",
+      "sceneId": "laboratory",
+      "description": "A clear cauldron makes every poured fraction visible while the repair potion is assembled.",
+      "mapPosition": { "x": 70, "y": 66 },
+      "assetId": "laboratory-background",
+      "icon": "potion",
+      "unlockAfterSceneIds": ["hangar"],
+      "brokenCues": ["Colourless cauldron", "Drooping crystal vines", "Frog-shaped smoke cloud"],
+      "restoredCues": ["Glowing complete potion", "Awake crystal vines", "Gold spiral rising from the cauldron"]
+    },
+    {
+      "id": "castle",
+      "title": "Castle of Lord Denominator",
+      "kind": "castle",
+      "sceneId": "boss",
+      "description": "The incorrect law is sealed inside the castle and can be shattered only with evidence from all three locations.",
+      "mapPosition": { "x": 86, "y": 22 },
+      "assetId": "castle-background",
+      "icon": "castle",
+      "unlockAfterSceneIds": ["bakery", "hangar", "laboratory"],
+      "brokenCues": ["Leaning purple towers", "Three locked evidence seals", "Floating stone fragments"],
+      "restoredCues": ["Straight gold-roofed towers", "Open evidence seals", "Dragons crossing a bright sky"]
+    }
+  ],
+  "connections": [
+    {
+      "fromLocationId": "bakery",
+      "toLocationId": "hangar",
+      "pathLabel": "Crumble's repaired crumb trail"
+    },
+    {
+      "fromLocationId": "hangar",
+      "toLocationId": "laboratory",
+      "pathLabel": "Restored skyship route"
+    },
+    {
+      "fromLocationId": "laboratory",
+      "toLocationId": "castle",
+      "pathLabel": "Glowing potion bridge"
+    },
+    {
+      "fromLocationId": "bakery",
+      "toLocationId": "castle",
+      "pathLabel": "Locked royal causeway"
+    }
+  ],
+  "brokenPresentation": {
+    "mood": "Wobbly, worried and waiting for a clever repair",
+    "skyColour": "#21194B",
+    "accentColour": "#43327A",
+    "cues": ["Cracked dotted paths", "Suspended island fragments", "Dim windows", "Worried character poses"]
+  },
+  "restoredPresentation": {
+    "mood": "Warm, airborne and joyfully reconnected",
+    "skyColour": "#62C9EC",
+    "accentColour": "#F6C453",
+    "cues": ["Joined golden paths", "Saturated green islands", "Bright windows", "Dragons returning to the sky"]
+  },
+  "progressFragments": [
+    { "id": "bakery-fragment", "sceneId": "bakery", "label": "Proof of bigger pieces" },
+    { "id": "hangar-fragment", "sceneId": "hangar", "label": "Proof of one whole" },
+    { "id": "laboratory-fragment", "sceneId": "laboratory", "label": "Proof in a new form" }
+  ],
+  "finalTransformationEffects": [
+    "The incorrect law shatters into harmless paper scraps",
+    "The castle straightens and turns gold and coral",
+    "All floating islands reconnect",
+    "Dragons sweep across the bright blue sky",
+    "Lord Denominator becomes tiny sheepish Denny"
+  ]
+}

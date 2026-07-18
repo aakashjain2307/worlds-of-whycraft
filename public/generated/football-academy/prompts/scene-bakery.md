@@ -1,0 +1,11 @@
+Use case: stylized-concept
+Asset type: 16:9 game environment background for a children’s educational football adventure
+Input images: Image 1 is the strict visual style, palette, material, and world-design reference; do not reproduce its sheet layout or add a character lineup
+Primary request: Create the Half-Time Café environment as a complete wide scene in The Fraction Cup Final world
+Scene/backdrop: A charming open-air academy café kiosk beside a sunny training pitch, with a forest-green and warm-cream striped canopy, coral parasols, a small rounded pizza oven, shelves of simple snack props, potted plants, bunting without symbols, and distant soft greenery and academy fencing. The space feels welcoming and magical but grounded in a football academy.
+Style/medium: Match Image 1 exactly: premium hand-painted gouache and ink children’s sports-storybook illustration, tactile cream paper grain, bold editorial shapes, rounded readable silhouettes, sophisticated for ages 7–9, playful rather than babyish
+Composition/framing: Strict 16:9 landscape, wide child-eye-level establishing view. Keep the central 45 percent as a calm, uncluttered, interaction-safe patio and broad pale serving-table surface with low contrast and minimal detail for HTML game objects. Place kiosk structure, oven, stools, plants, utensils, and decorative props mainly around the left and right thirds and upper perimeter. No foreground object may block the central play area. Background depth must remain subtle enough for UI readability.
+Lighting/mood: Warm late-morning sunlight, gentle welcoming energy, soft painted shadows, not high contrast
+Color palette: forest #172d2a, academy green #197b57, bright grass #4cad66, sky blue #86d4eb, coral #ee714d, cup gold #ffd058, warm cream #fffaf0
+Materials/textures: visible gouache brushwork, ink contour accents, tactile paper grain, painted wood, ceramic tile, canvas awning, leafy plants
+Constraints: environment only; no people or characters; no rendered fraction pieces, no readable signs, no labels, no text, no letters, no numbers, no logo, no UI, no watermark. Do not place a pizza or other circular puzzle object in the central interaction-safe zone. No photorealism, no 3D render, no generic stock-art look.

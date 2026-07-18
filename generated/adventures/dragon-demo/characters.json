@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "characters": [
+    {
+      "id": "professor-ember",
+      "name": "Professor Ember",
+      "role": "Warm guide and keeper of the correct law",
+      "description": "A thoughtful dragon scholar who asks the player to test claims against what they can see.",
+      "personality": ["Warm", "Curious", "Patient", "Celebrates explanations"],
+      "appearance": "Friendly emerald dragon with round spectacles, a cream scholar's scarf, small gold satchel and gently glowing wing freckles.",
+      "signatureProp": "A brass equal-whole compass",
+      "assetId": "professor-ember",
+      "dialogueVoice": "Short, inviting sentences that point to visible evidence without giving away the action."
+    },
+    {
+      "id": "baker-crumble",
+      "name": "Baker Crumble",
+      "role": "Dragon Bakery keeper",
+      "description": "A flour-dusted dwarf baker who cares deeply about fair cake portions for every dragon.",
+      "personality": ["Kind", "Expressive", "Practical"],
+      "appearance": "Round silhouette, coral apron, cream baker's hat, curled auburn moustache and a wooden quarter-marked cake paddle.",
+      "signatureProp": "A quarter-marked cake paddle",
+      "assetId": "baker-crumble",
+      "dialogueVoice": "Cheerful bakery language with gentle concern when a piece is too small."
+    },
+    {
+      "id": "baby-dragon",
+      "name": "Pip",
+      "role": "Hungry baby dragon",
+      "description": "A small round dragon whose visible reaction makes the size of a cake piece meaningful.",
+      "personality": ["Playful", "Hungry", "Affectionate"],
+      "appearance": "Small apple-green dragon with coral wing membranes, a cream belly, oversized amber eyes and a blue plate.",
+      "signatureProp": "A bright blue dinner plate",
+      "assetId": "baby-dragon",
+      "dialogueVoice": "Tiny chirps and very short phrases supported by clear facial expressions."
+    },
+    {
+      "id": "lord-denominator",
+      "name": "Lord Denominator",
+      "role": "Theatrical keeper of the broken law",
+      "description": "A boastful but harmless magician who mistakes the size of denominator numbers for the size of equal pieces.",
+      "personality": ["Theatrical", "Overconfident", "Never frightening"],
+      "appearance": "Tall plum robe, oversized crooked indigo hat, curled boots, brittle purple shields and a comically enormous rule ledger.",
+      "signatureProp": "The Ledger of Larger Numbers",
+      "assetId": "lord-denominator",
+      "dialogueVoice": "Grand claims in short sentences, followed by surprised but safe reactions to visible proof.",
+      "transformationCharacterId": "denny"
+    },
+    {
+      "id": "denny",
+      "name": "Denny",
+      "role": "Tiny transformed former villain",
+      "description": "Lord Denominator after the broken law shatters, now ready to learn from the evidence.",
+      "personality": ["Sheepish", "Curious", "Good-humoured"],
+      "appearance": "Tiny plum creature in the same oversized hat, holding a miniature blank notebook and smiling apologetically.",
+      "signatureProp": "A blank notebook for better rules",
+      "assetId": "denny",
+      "dialogueVoice": "Brief, honest observations that model changing one's mind without embarrassment."
+    }
+  ]
+}

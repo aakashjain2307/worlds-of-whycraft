@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "primaryMisconceptionId": "denominator-as-whole-number",
+  "models": [
+    {
+      "id": "denominator-as-whole-number",
+      "label": "Treating the denominator as a whole-number size",
+      "incorrectRule": "One eighth is larger than one quarter because eight is larger than four.",
+      "correctRule": "For identical wholes, dividing into more equal parts makes each individual part smaller.",
+      "observableSignals": [
+        "Chooses the 1/8 cake piece instead of the 1/4 piece from identical cakes.",
+        "Chooses the 1/8 shield after hearing that eight is larger than four."
+      ],
+      "triggerSceneIds": ["bakery", "boss"],
+      "intervention": {
+        "name": "Hide, split and compare",
+        "mode": "remove-notation-and-resplit",
+        "steps": [
+          "Temporarily remove the fraction symbols so the physical areas are prominent.",
+          "Show the two equal cakes before either is divided.",
+          "Split one cake into four equal parts and the other into eight equal parts.",
+          "Invite an immediate comparison and retry."
+        ],
+        "feedbackDialogueId": "bakery-misconception",
+        "immediateRetry": true,
+        "nonShamingRationale": "The response treats the choice as a useful idea to inspect and supplies visual evidence without a red cross or lost progress."
+      }
+    },
+    {
+      "id": "parts-do-not-form-whole",
+      "label": "Combining labels without checking the whole",
+      "incorrectRule": "Fraction pieces can be placed by label without checking their combined amount or required destination.",
+      "correctRule": "The fractional parts must match their roles and combine to exactly the declared whole.",
+      "observableSignals": [
+        "Activates the skyship with a system below or above its required proportional fill.",
+        "Completes the potion with the visible liquid below or above the one-whole line."
+      ],
+      "triggerSceneIds": ["hangar", "laboratory", "boss"],
+      "intervention": {
+        "name": "Trace the one-whole boundary",
+        "mode": "one-whole-fill-guide",
+        "steps": [
+          "Keep the current harmless outcome visible.",
+          "Outline the required proportional fill bands with patterns and labels.",
+          "Highlight the exact one-whole boundary.",
+          "Allow the learner to rearrange pieces immediately."
+        ],
+        "feedbackDialogueId": "laboratory-fill-guide",
+        "immediateRetry": true,
+        "nonShamingRationale": "The scaffold makes the quantities inspectable and preserves agency while avoiding a generic wrong-answer message."
+      }
+    }
+  ]
+}

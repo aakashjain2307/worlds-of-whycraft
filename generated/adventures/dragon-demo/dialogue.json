@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "lines": [
+    {
+      "id": "map-intro",
+      "speakerId": "professor-ember",
+      "text": "A muddled rule has cracked our kingdom. Each place can give us evidence to mend it.",
+      "emotion": "warm",
+      "context": "story"
+    },
+    {
+      "id": "bakery-intro",
+      "speakerId": "baker-crumble",
+      "text": "Both cakes began the same size. Pip needs the larger piece.",
+      "emotion": "worried",
+      "context": "intro"
+    },
+    {
+      "id": "bakery-misconception",
+      "speakerId": "baker-crumble",
+      "text": "Eight pieces sounds like more, but look what happened to each piece when we split the same cake again.",
+      "emotion": "encouraging",
+      "context": "feedback"
+    },
+    {
+      "id": "bakery-success",
+      "speakerId": "baby-dragon",
+      "text": "That piece fills my plate! Chirp, crunch, hooray!",
+      "emotion": "delighted",
+      "context": "success"
+    },
+    {
+      "id": "hangar-intro",
+      "speakerId": "professor-ember",
+      "text": "This ship needs half its power for engines and a quarter for each other system. Together they must fill one whole.",
+      "emotion": "curious",
+      "context": "intro"
+    },
+    {
+      "id": "hangar-fill-guide",
+      "speakerId": "professor-ember",
+      "text": "Watch each compartment's shape as it fills. Do all three parts make exactly one whole ship of power?",
+      "emotion": "encouraging",
+      "context": "feedback"
+    },
+    {
+      "id": "hangar-engine-low",
+      "speakerId": "professor-ember",
+      "text": "The engines cough because their half is not full yet. Adjust the crystals and try again.",
+      "emotion": "curious",
+      "context": "feedback"
+    },
+    {
+      "id": "hangar-shield-low",
+      "speakerId": "professor-ember",
+      "text": "Boink! The harmless meteor found the shield below its one-quarter mark.",
+      "emotion": "surprised",
+      "context": "feedback"
+    },
+    {
+      "id": "hangar-navigation-low",
+      "speakerId": "professor-ember",
+      "text": "The compass is drawing circles because navigation needs one quarter. Move a crystal and retry.",
+      "emotion": "curious",
+      "context": "feedback"
+    },
+    {
+      "id": "hangar-overloaded",
+      "speakerId": "professor-ember",
+      "text": "The ship is puffed up like a balloon because its power went past one whole. Let one whole be our limit.",
+      "emotion": "surprised",
+      "context": "feedback"
+    },
+    {
+      "id": "hangar-success",
+      "speakerId": "professor-ember",
+      "text": "Every system has its share, and the shares make one whole. Skyship away!",
+      "emotion": "delighted",
+      "context": "success"
+    },
+    {
+      "id": "laboratory-intro",
+      "speakerId": "professor-ember",
+      "text": "The cauldron needs half moonwater and two different quarter ingredients. Make one complete potion.",
+      "emotion": "curious",
+      "context": "intro"
+    },
+    {
+      "id": "laboratory-fill-guide",
+      "speakerId": "professor-ember",
+      "text": "The bright line marks one whole. Compare each poured band with its place in the recipe.",
+      "emotion": "encouraging",
+      "context": "feedback"
+    },
+    {
+      "id": "laboratory-bubbles",
+      "speakerId": "professor-ember",
+      "text": "Bloop, bloop! Those bubbles say the recipe is not complete yet.",
+      "emotion": "surprised",
+      "context": "feedback"
+    },
+    {
+      "id": "laboratory-smoke",
+      "speakerId": "professor-ember",
+      "text": "A tiny puff of purple smoke escaped. Check whether the ingredient bands make one whole.",
+      "emotion": "curious",
+      "context": "feedback"
+    },
+    {
+      "id": "laboratory-frog-cloud",
+      "speakerId": "professor-ember",
+      "text": "That cloud looks exactly like a frog! Funny, but our fractions need another stir.",
+      "emotion": "surprised",
+      "context": "feedback"
+    },
+    {
+      "id": "laboratory-success",
+      "speakerId": "professor-ember",
+      "text": "Half plus a quarter plus a quarter fills the cauldron exactly. The repair potion is glowing!",
+      "emotion": "delighted",
+      "context": "success"
+    },
+    {
+      "id": "boss-intro",
+      "speakerId": "lord-denominator",
+      "text": "My law is written in very large numbers. No little fraction can prove it wrong!",
+      "emotion": "boastful",
+      "context": "intro"
+    },
+    {
+      "id": "boss-claim",
+      "speakerId": "lord-denominator",
+      "text": "Eight is bigger than four, so one eighth must be bigger than one quarter!",
+      "emotion": "boastful",
+      "context": "story"
+    },
+    {
+      "id": "boss-overlay-guide",
+      "speakerId": "professor-ember",
+      "text": "These shields began as identical wholes. Overlay their pieces and let the covered area answer.",
+      "emotion": "encouraging",
+      "context": "feedback"
+    },
+    {
+      "id": "boss-success",
+      "speakerId": "professor-ember",
+      "text": "Your three proofs restored the true law. More equal pieces means each piece is smaller when the wholes match.",
+      "emotion": "delighted",
+      "context": "success"
+    },
+    {
+      "id": "denny-reflection",
+      "speakerId": "denny",
+      "text": "I compared the numbers instead of the pieces. Next time I will check the whole first.",
+      "emotion": "sheepish",
+      "context": "story"
+    },
+    {
+      "id": "world-restored",
+      "speakerId": "baby-dragon",
+      "text": "The islands fit together again! Even the clouds look ready to celebrate.",
+      "emotion": "delighted",
+      "context": "story"
+    },
+    {
+      "id": "mission-invitation",
+      "speakerId": "professor-ember",
+      "text": "Your final level happens away from the screen. Draw a shield with half fire and two quarter powers.",
+      "emotion": "warm",
+      "context": "instruction"
+    }
+  ]
+}

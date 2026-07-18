@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dragon-demo",
+  "concept": "comparing-fractions",
+  "age": 8,
+  "interest": "dragons-and-magic",
+  "currentStruggle": "Thinks 1/8 is larger than 1/4 because 8 is larger than 4",
+  "sessionMinutes": 7
+}
